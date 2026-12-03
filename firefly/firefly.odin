@@ -248,6 +248,22 @@ set_palette :: proc "contextless" (colors: [16]RGB) {
 	}
 }
 
+// Replace a color on the screen/canvas with another color.
+//
+// Only affects pixels currently present on the screen.
+// Does not affect future drawing operations or the color palette.
+replace_color :: proc "contextless" (c1: Color, c2: Color) {
+	b_replace_color(cast(i32)c1, cast(i32)c2)
+}
+
+// Swap two colors on the screen/canvas.
+//
+// Only affects pixels currently present on the screen.
+// Does not affect future drawing operations or the color palette.
+swap_colors :: proc "contextless" (c1: Color, c2: Color) {
+	b_swap_colors(cast(i32)c1, cast(i32)c2)
+}
+
 // Draw a single point (1 pixel if scaling is 1).
 draw_point :: proc "contextless" (p: Point, c: Color) {
 	b_draw_point(cast(i32)p.x, cast(i32)p.y, cast(i32)c)
@@ -1124,6 +1140,10 @@ foreign graphics {
 	b_flip_y :: proc "contextless" () ---
 	@(link_name = "set_color")
 	b_set_color :: proc "contextless" (c, r, g, b: i32) ---
+	@(link_name = "replace_color")
+	b_replace_color :: proc "contextless" (c1, c2: i32) ---
+	@(link_name = "swap_colors")
+	b_swap_colors :: proc "contextless" (c1, c2: i32) ---
 	@(link_name = "draw_point")
 	b_draw_point :: proc "contextless" (x, y, c: i32) ---
 	@(link_name = "draw_line")
